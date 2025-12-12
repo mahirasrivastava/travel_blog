@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanderlust Adventures - Travel Blog</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f0f0f0;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        .main-wrapper {
+            min-height: 100%;
+            width: 100%;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #4169E1;
+            padding: 15px;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #5179f1;
+            border-radius: 3px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #87CEEB;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #4169E1;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .cta-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Main Content */
+        .content-section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #333;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .blog-card {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 15px;
+        }
+
+        .blog-card:hover {
+            border-color: #4169E1;
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 150px;
+            background-color: #FFD700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .blog-content {
+            padding: 0;
+        }
+
+        .blog-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .blog-card p {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .read-more {
+            color: #4169E1;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        .read-more:hover {
+            color: #5179f1;
+        }
+
+        /* About Page */
+        .about-content {
+            background: white;
+            padding: 30px;
+            border: 2px solid #ddd;
+            margin-top: 20px;
+        }
+
+        .about-image {
+            width: 200px;
+            height: 200px;
+            background-color: #FFD700;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+        }
+
+        .about-text h3 {
+            color: #4169E1;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border: 2px solid #ddd;
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #4169E1;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Contact Page */
+        .contact-container {
+            margin-top: 20px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border: 2px solid #ddd;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4169E1;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+        }
+
+        .submit-button {
+            background-color: #4169E1;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .submit-button:hover {
+            background-color: #5179f1;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border: 2px solid #ddd;
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .info-text h4 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .info-text p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            margin-bottom: 10px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 24px;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #87CEEB;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 10px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                flex-direction: column;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Page transitions */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="main-wrapper"><!-- Navigation -->
+   <nav>
+    <div class="nav-container"><a href="#" class="logo" onclick="showPage('home'); return false;"> <span class="logo-icon">✈️</span> <span id="siteTitle">Wanderlust Adventures</span> </a>
+     <ul class="nav-links">
+      <li><a href="#" class="nav-link active" data-page="home" onclick="showPage('home'); return false;">Home</a></li>
+      <li><a href="#" class="nav-link" data-page="about" onclick="showPage('about'); return false;">About</a></li>
+      <li><a href="#" class="nav-link" data-page="contact" onclick="showPage('contact'); return false;">Contact</a></li>
+     </ul>
+    </div>
+   </nav><!-- Home Page -->
+   <div id="home" class="page active">
+    <section class="hero">
+     <div class="hero-content">
+      <h1 id="heroTitle">Discover Amazing Places</h1>
+      <p id="heroSubtitle">Join us on incredible journeys around the globe</p><a href="#" class="cta-button" onclick="showPage('about'); return false;">Learn More About Us</a>
+     </div>
+    </section>
+    <section class="content-section">
+     <h2 class="section-title">Latest Adventures</h2>
+     <p class="section-subtitle">Explore our recent travel stories and experiences</p>
+     <div class="blog-grid">
+      <div class="blog-card">
+       <div class="blog-image">
+        🏔️
+       </div>
+       <div class="blog-content">
+        <h3>Mountain Trekking in Nepal</h3>
+        <p>An unforgettable journey through the Himalayas, exploring ancient trails and breathtaking landscapes.</p><a href="#" class="read-more">Read More →</a>
+       </div>
+      </div>
+      <div class="blog-card">
+       <div class="blog-image">
+        🏖️
+       </div>
+       <div class="blog-content">
+        <h3>Tropical Paradise in Bali</h3>
+        <p>Discovering hidden beaches, lush rice terraces, and the vibrant culture of Indonesia.</p><a href="#" class="read-more">Read More →</a>
+       </div>
+      </div>
+      <div class="blog-card">
+       <div class="blog-image">
+        🏛️
+       </div>
+       <div class="blog-content">
+        <h3>Historic Wonders of Rome</h3>
+        <p>Walking through centuries of history in the Eternal City, from ancient ruins to Renaissance art.</p><a href="#" class="read-more">Read More →</a>
+       </div>
+      </div>
+      <div class="blog-card">
+       <div class="blog-image">
+        🌸
+       </div>
+       <div class="blog-content">
+        <h3>Cherry Blossoms in Japan</h3>
+        <p>Experiencing the magical sakura season and the beauty of Japanese traditions.</p><a href="#" class="read-more">Read More →</a>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- About Page -->
+   <div id="about" class="page">
+    <section class="content-section">
+     <h2 class="section-title" id="aboutTitle">About Our Adventures</h2>
+     <p class="section-subtitle">Passionate travelers sharing stories from around the world</p>
+     <div class="about-content">
+      <div class="about-image">
+       🌍
+      </div>
+      <div class="about-text">
+       <h3>Who We Are</h3>
+       <p>We are a group of college students united by our passion for exploration and adventure. Our travel blog was born from late-night dorm room conversations about the places we dream of visiting and the experiences we want to share.</p>
+       <h3>Our Mission</h3>
+       <p>To inspire fellow students and young travelers to step out of their comfort zones, explore new cultures, and create unforgettable memories. We believe that travel is the best education, and we're here to document every lesson learned along the way.</p>
+       <h3>What We Do</h3>
+       <p>We share authentic travel stories, practical tips for budget travel, photography from our adventures, and honest recommendations for destinations worth visiting. From weekend getaways to semester-long backpacking trips, we cover it all!</p>
+      </div>
+     </div>
+     <div class="stats">
+      <div class="stat-card">
+       <div class="stat-number">
+        25+
+       </div>
+       <div class="stat-label">
+        Countries Visited
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-number">
+        100+
+       </div>
+       <div class="stat-label">
+        Travel Stories
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-number">
+        50K+
+       </div>
+       <div class="stat-label">
+        Happy Readers
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Contact Page -->
+   <div id="contact" class="page">
+    <section class="content-section">
+     <h2 class="section-title" id="contactTitle">Get In Touch</h2>
+     <p class="section-subtitle" id="contactSubtitle">Have a question or travel tip to share? We'd love to hear from you!</p>
+     <div class="contact-container">
+      <div class="contact-form">
+       <div id="successMessage" class="success-message">
+        Thank you! Your message has been sent successfully. We'll get back to you soon!
+       </div>
+       <form id="contactForm">
+        <div class="form-group"><label for="name">Your Name</label> <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group"><label for="email">Email Address</label> <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group"><label for="subject">Subject</label> <input type="text" id="subject" name="subject" required>
+        </div>
+        <div class="form-group"><label for="message">Your Message</label> <textarea id="message" name="message" required></textarea>
+        </div><button type="submit" class="submit-button">Send Message</button>
+       </form>
+      </div>
+      <div class="contact-info">
+       <div class="info-card">
+        <div class="info-icon">
+         📧
+        </div>
+        <div class="info-text">
+         <h4>Email Us</h4>
+         <p>travel@wanderlust.com</p>
+        </div>
+       </div>
+       <div class="info-card">
+        <div class="info-icon">
+         📱
+        </div>
+        <div class="info-text">
+         <h4>Call Us</h4>
+         <p>+1 (555) 123-4567</p>
+        </div>
+       </div>
+       <div class="info-card">
+        <div class="info-icon">
+         📍
+        </div>
+        <div class="info-text">
+         <h4>Visit Us</h4>
+         <p>College Campus, Student Center<br>
+          Room 204</p>
+        </div>
+       </div>
+       <div class="info-card">
+        <div class="info-icon">
+         🕒
+        </div>
+        <div class="info-text">
+         <h4>Office Hours</h4>
+         <p>Monday - Friday<br>
+          10:00 AM - 4:00 PM</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Footer -->
+   <footer>
+    <div class="footer-content">
+     <div class="social-links"><a href="#" aria-label="Facebook">📘</a> <a href="#" aria-label="Instagram">📷</a> <a href="#" aria-label="Twitter">🐦</a> <a href="#" aria-label="YouTube">📺</a>
+     </div>
+     <p>© 2024 Wanderlust Adventures. Made with ❤️ by your college travel club.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+        // Default configuration
+        const defaultConfig = {
+            site_title: "Wanderlust Adventures",
+            tagline: "Exploring the world, one destination at a time",
+            hero_title: "Discover Amazing Places",
+            hero_subtitle: "Join us on incredible journeys around the globe",
+            about_title: "About Our Adventures",
+            contact_title: "Get In Touch",
+            contact_subtitle: "Have a question or travel tip to share? We'd love to hear from you!",
+            primary_color: "#4169E1",
+            secondary_color: "#87CEEB",
+            background_color: "#f0f0f0",
+            text_color: "#333333",
+            accent_color: "#FFD700"
+        };
+
+        // Page navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(pageName).classList.add('active');
+
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageName) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+            
+            // Reset form
+            this.reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        });
+
+        // Element SDK configuration
+        async function onConfigChange(config) {
+            const siteTitle = config.site_title || defaultConfig.site_title;
+            const heroTitle = config.hero_title || defaultConfig.hero_title;
+            const heroSubtitle = config.hero_subtitle || defaultConfig.hero_subtitle;
+            const aboutTitle = config.about_title || defaultConfig.about_title;
+            const contactTitle = config.contact_title || defaultConfig.contact_title;
+            const contactSubtitle = config.contact_subtitle || defaultConfig.contact_subtitle;
+            
+            // Update text content
+            document.getElementById('siteTitle').textContent = siteTitle;
+            document.getElementById('heroTitle').textContent = heroTitle;
+            document.getElementById('heroSubtitle').textContent = heroSubtitle;
+            document.getElementById('aboutTitle').textContent = aboutTitle;
+            document.getElementById('contactTitle').textContent = contactTitle;
+            document.getElementById('contactSubtitle').textContent = contactSubtitle;
+
+            // Update colors
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const accentColor = config.accent_color || defaultConfig.accent_color;
+
+            document.body.style.backgroundColor = backgroundColor;
+            document.body.style.color = textColor;
+
+            // Update nav
+            const nav = document.querySelector('nav');
+            if (nav) nav.style.backgroundColor = primaryColor;
+
+            // Update hero
+            const hero = document.querySelector('.hero');
+            if (hero) hero.style.backgroundColor = secondaryColor;
+
+            // Update button colors
+            const buttons = document.querySelectorAll('.cta-button');
+            buttons.forEach(btn => {
+                btn.style.color = primaryColor;
+            });
+
+            // Update blog image backgrounds
+            const blogImages = document.querySelectorAll('.blog-image');
+            blogImages.forEach(img => {
+                img.style.backgroundColor = accentColor;
+            });
+
+            // Update about image
+            const aboutImage = document.querySelector('.about-image');
+            if (aboutImage) {
+                aboutImage.style.backgroundColor = accentColor;
+            }
+
+            // Update links and accents
+            document.querySelectorAll('.read-more, .stat-number').forEach(el => {
+                el.style.color = primaryColor;
+            });
+
+            // Update submit button
+            const submitBtn = document.querySelector('.submit-button');
+            if (submitBtn) {
+                submitBtn.style.backgroundColor = primaryColor;
+            }
+
+            // Update borders
+            document.querySelectorAll('.blog-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.borderColor = primaryColor;
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.borderColor = '#ddd';
+                });
+            });
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.primary_color || defaultConfig.primary_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.secondary_color || defaultConfig.secondary_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || defaultConfig.accent_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["site_title", config.site_title || defaultConfig.site_title],
+                ["tagline", config.tagline || defaultConfig.tagline],
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["about_title", config.about_title || defaultConfig.about_title],
+                ["contact_title", config.contact_title || defaultConfig.contact_title],
+                ["contact_subtitle", config.contact_subtitle || defaultConfig.contact_subtitle]
+            ]);
+        }
+
+        // Initialize SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9acb910950e4a834',t:'MTc2NTUyNTE1My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
